@@ -14,6 +14,8 @@ app.use((req, res) => {
   res.status(404).json({ error: 'Not Found' })
 })
 
-app.listen(port, () => {
+module.exports = app
+
+if (require.main === module) app.listen(port, () => {
   console.log(`Server is running on port ${port}`)
 })

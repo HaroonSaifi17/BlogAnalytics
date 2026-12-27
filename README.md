@@ -1,58 +1,21 @@
-# Blog Analytics and Search API
+# Blog Analytics
 
-This Express.js API provides blog analytics and search functionality for a third-party blog API. It calculates statistics about the retrieved blogs and allows users to search for blogs based on keywords
+![Express](https://img.shields.io/badge/Express-17425B?style=flat) ![Bun](https://img.shields.io/badge/Bun-16685F?style=flat) ![Node.js](https://img.shields.io/badge/Node.js-474779?style=flat)
 
-## Additional information
+A small HTTP API for searching a Hasura blog feed and summarizing its titles.
 
-As a lightweight middleware, we've chosen not to use Lodash for this implementation, relying solely on JavaScript for the required functionality
+## Getting started
 
-## Getting Started
+Use Bun 1.5 and Node.js 22.12 or newer.
 
-### Installation
+Set `HASURA_ADMIN_SECRET` in your shell to a valid secret for the configured Hasura service. Do not put it in source control. The server listens on port 4040.
 
-1. Clone the repository:
+- `GET /api/blog-stats` returns totals, the longest title, privacy count and unique titles. An empty feed returns a null longest title.
+- `GET /api/blog-search?query=privacy` matches a title by case-insensitive substring. Empty or repeated queries return HTTP 400.
 
-   ```bash
-   git clone https//:github.com/haroonsaifi17/BlogAnalytics
-   ```
+Run `bun run test` to exercise both endpoints against a stub feed.
 
-2. Navigate to the project directory:
-
-   ```bash
-   cd BlogAnalytics
-   ```
-
-3. Install dependencies:
-
-   ```bash
-   npm run install
-   ```
-
-### Running the Server
-
-Start the Express server:
-
-   ```bash
-   npm run test
-   ```
-
-### Useage
-1. Retrieve Blog Statistics
-To retrieve blog statistics, make a GET request to /api/blog-stats.
-
-Example:
-
-   ```bash
-   curl http://localhost:4040/api/blog-stats
-   ```
-
-2. Search for Blogs
-To search for blogs, make a GET request to /api/blog-search with a query parameter.
-
-Example:
-
-   ```bash
-   curl http://localhost:4040/api/blog-search?query=privacy
-   ```
-
-
+```sh
+bun install --frozen-lockfile
+bun run start
+```
